@@ -92,31 +92,132 @@
     ul { padding-left: 20px; margin: 8px 0 12px; }
     li { margin-bottom: 6px; }
     a { color: var(--link); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.87em;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 4px;
+      padding: 1px 4px;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 14px 0 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(8, 9, 13, 0.35);
+    }
     table {
       width: 100%;
       border-collapse: collapse;
-      margin: 12px 0 16px;
+      table-layout: fixed;
+      margin: 0;
       font-size: 0.9rem;
+      line-height: 1.55;
     }
     th, td {
-      border: 1px solid var(--border);
-      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 12px 14px;
       text-align: left;
       vertical-align: top;
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+    tbody tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.02);
     }
     th {
       background: rgba(235, 196, 77, 0.1);
       color: var(--gold);
+      font-weight: 600;
     }
+    th:nth-child(1), td:nth-child(1) { width: 24%; }
+    th:nth-child(2), td:nth-child(2) { width: 24%; }
+    th:nth-child(3), td:nth-child(3) { width: 52%; }
     footer {
       text-align: center;
       color: var(--muted);
       font-size: 0.85rem;
       margin-top: 24px;
     }
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
+      body { padding: 16px 12px 36px; }
+      header { padding: 20px 14px; }
+      h1 { font-size: 1.55rem; }
       section.lang-block { padding: 16px; }
-      table, thead, tbody, th, td, tr { font-size: 0.84rem; }
+      .table-wrap {
+        border: none;
+        border-radius: 0;
+        background: transparent;
+        overflow-x: visible;
+      }
+      table, thead, tbody, th, td, tr {
+        display: block;
+        width: 100%;
+      }
+      table {
+        table-layout: auto;
+        font-size: 0.88rem;
+      }
+      thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      tbody tr {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: rgba(8, 9, 13, 0.45);
+        margin-bottom: 12px;
+        overflow: hidden;
+      }
+      tbody tr:nth-child(even) {
+        background: rgba(8, 9, 13, 0.45);
+      }
+      tbody tr:last-child {
+        margin-bottom: 0;
+      }
+      th:nth-child(n), td:nth-child(n) {
+        width: 100%;
+      }
+      td {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 10px 12px;
+      }
+      tbody tr td:last-child {
+        border-bottom: none;
+      }
+      td:first-child {
+        background: rgba(235, 196, 77, 0.08);
+      }
+      td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--gold);
+        margin-bottom: 4px;
+      }
     }
   </style>
 </head>
@@ -127,7 +228,7 @@
       <p class="meta">
         Package: <code>com.onemanstudio.alchemymaster</code> &bull;
         Developer: OneManStudio &bull;
-        Last updated: December 21, 2026 (App v1.9.3.1 / v1.9.4+)
+        Last updated: December 26, 2026 (App v1.9.4)
       </p>
       <nav class="lang-nav" aria-label="Language">
         <a href="#en">English</a>
@@ -142,7 +243,6 @@
         This Privacy Policy explains how <strong>Alchemy Master</strong> (developed by <strong>OneManStudio</strong>)
         handles data on Android devices. Core gameplay is <strong>offline-first</strong> and OneManStudio does
         <strong>not</strong> operate proprietary servers, user accounts, or background analytics.
-        Features marked <em>“available from v1.9.4”</em> apply only on app versions where they are enabled and available.
       </p>
 
       <h2>1. Data Controller &amp; Contact</h2>
@@ -155,43 +255,46 @@
       <h2>2. Data Processed by OneManStudio</h2>
       <ul>
         <li><strong>No proprietary data collection:</strong> Alchemy Master does not collect names, email addresses, passwords, fine location, contacts, photos, microphone recordings, or payment card details on any OneManStudio server.</li>
-        <li><strong>Local save data:</strong> Game progress, preferences, and balances remain stored locally on your device in an integrity-signed file (<code>HMAC-SHA256</code>). The signing salt (<code>device_salt</code>) is derived in memory only and is never written to disk or transmitted. Android automatic cloud backup and device-to-device transfer are disabled (<code>allowBackup="false"</code>, <code>fullBackupContent="false"</code>, and <code>data_extraction_rules.xml</code> excluding <code>root</code>, <code>file</code>, <code>database</code>, <code>sharedpref</code>, and <code>external</code>).</li>
-        <li><strong>No automatic telemetry:</strong> Background telemetry/analytics opt-in (<code>behavior.telemetry_opt_in</code>) is disabled by default and no remote telemetry endpoint is active in current versions.</li>
-        <li><strong>Optional crash reports (user-initiated):</strong> If a technical error occurs, sanitized diagnostic details are stored locally in <code>user://crash_last.json</code> with automatic redaction of emails, IPv4/IPv6 addresses, file paths, order IDs (<code>GPA.*</code>), JWTs, tokens (including <code>.AO-*</code>), sensitive keys (such as <code>IABTCF_TCString</code> and <code>obfuscatedAccountId</code>), and long hex strings. Standard UMP network/configuration responses (<code>code=2</code> / <code>code=3</code>) are excluded from crash prompts. Nothing is sent automatically; a report is shared <strong>only</strong> if you tap Send and confirm it in your own email app.</li>
+        <li><strong>Local save data:</strong> Game progress, preferences, and balances remain stored locally on your device in an integrity-signed file (<code>user://save_v2.json</code>, signed with <code>HMAC-SHA256</code>). The signing salt (<code>device_salt</code>) is derived in memory only from a device identifier via SHA-256 and is never written to disk or transmitted. Android automatic cloud backup and device-to-device transfer are disabled (<code>allowBackup="false"</code>, <code>fullBackupContent="false"</code>, and <code>data_extraction_rules.xml</code> excluding <code>root</code>, <code>file</code>, <code>database</code>, <code>sharedpref</code>, and <code>external</code> for both <code>cloud-backup</code> and <code>device-transfer</code>).</li>
+        <li><strong>Local-only hardware calibration:</strong> The app reads total device RAM and Android's low-RAM flag strictly on-device to recommend graphics quality (Low / Medium / High) and optional HD asset pack downloads. This information is never transmitted to OneManStudio.</li>
+        <li><strong>No automatic telemetry:</strong> Background telemetry/analytics opt-in (<code>behavior.telemetry_opt_in</code>) is disabled by default (<code>false</code>) and no remote telemetry endpoint or proprietary network client is active in v1.9.4.</li>
+        <li><strong>Optional crash reports (user-initiated):</strong> If a technical error occurs, sanitized diagnostic details are stored locally in <code>user://crash_last.json</code> (prompt preference in <code>user://crash_reporter_prefs.json</code>) with automatic redaction of emails, IPv4/IPv6 addresses, local file paths (Windows, macOS, Linux, Android), order IDs (<code>GPA.*</code>), JWTs, opaque Play Billing tokens (<code>.AO-*</code>), <code>Bearer</code> headers, sensitive keys (such as <code>IABTCF_TCString</code>, <code>obfuscatedAccountId</code>, <code>obfuscatedProfileId</code>, <code>device_salt</code>, and save fields), and long hex strings (<code>&ge; 40</code> characters). Non-PII diagnostic flags may be included (e.g., SDK readiness, single-bit <code>tcf_purpose_p1</code> / <code>tcf_vendor_755</code> status, <code>tcf_gdpr_applies</code>, block reason, load error code, cooldown, daily ad count, and cached SKU count). Standard UMP/AdMob network or configuration responses (<code>code=2</code> / <code>code=3</code>, including <code>PLUGIN_ADMOB_REWARDED_LOAD</code>) are excluded from crash prompts. Nothing is sent automatically: when you tap Send, the full sanitized JSON is copied to your clipboard and a concise summary (up to 1,600 characters) opens in your own email app via <code>mailto:</code>, where you must confirm sending yourself.</li>
       </ul>
 
       <h2>3. Third-Party Services &amp; SDKs</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Service / SDK</th>
-            <th>Purpose</th>
-            <th>Data Potentially Processed</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Google AdMob</strong><br /><span class="muted">(GMA Next-Gen SDK 1.4.0 + UMP)</span></td>
-            <td>Optional rewarded video ads &amp; privacy consent management (GDPR / TCF v2.2 &amp; US State Regulations / GPP).</td>
-            <td>Advertising ID (<code>com.google.android.gms.permission.AD_ID</code>), IP-derived approximate location (no location permission requested), ad interactions, and SDK crash/performance diagnostics — strictly subject to your consent choices where required. App measurement initialization is delayed until consent is resolved (<code>DELAY_APP_MEASUREMENT_INIT</code>), first-party publisher ID is disabled, ads are disabled if ad-free mode is active, filtered to <code>G</code> / general audience, and not child-directed.</td>
-          </tr>
-          <tr>
-            <td><strong>Google Play Billing</strong><br /><span class="muted">(Billing Library 9.1.0)</span></td>
-            <td>In-app purchases and purchase restoration (manual restore integrated where available, from v1.9.4).</td>
-            <td>Transactions are processed directly by Google Play. The app does not access payment details and stores only a one-way local <code>SHA-256</code> hash (prefixed <code>sha256:</code>) of purchase tokens for duplicate-grant prevention.</td>
-          </tr>
-          <tr>
-            <td><strong>Google Play Games Services v2</strong><br /><span class="muted">(22.1.0 &bull; Optional Cloud Save, available from v1.9.4)</span></td>
-            <td>Optional cross-device game progress backup &amp; restore when available and when you choose to sign in.</td>
-            <td>Managed via your Google Play account. Stores only portable game progress (dual slot: <code>alchemy_primary</code> / <code>alchemy_backup</code>; no <code>device_salt</code>, no <code>ad_timing</code>, no personal details, and only hashed purchase tokens). Auto-initialization (<code>PlayGamesInitProvider</code>) is removed; initialized lazily only after the privacy consent flow completes, with no automatic sign-in prompt if signed out or dismissed.</td>
-          </tr>
-          <tr>
-            <td><strong>Google Play Core</strong><br /><span class="muted">(App Update 2.1.0 &amp; Asset Delivery 2.3.0)</span></td>
-            <td>Checking app updates and downloading optional/smart resource packs (e.g., HD assets, where available from v1.9.4).</td>
-            <td>Handled directly by Google Play services, completely independent of AdMob, UMP, and <code>AD_ID</code>. No personal data is collected by OneManStudio.</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Service / SDK</th>
+              <th scope="col">Purpose</th>
+              <th scope="col">Data Potentially Processed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Service / SDK"><strong>Google AdMob</strong><br /><span class="muted">(Poing plugin v5.1.0 &bull; GMA Next-Gen SDK 1.4.0 + Google UMP)</span></td>
+              <td data-label="Purpose">Optional rewarded video ads &amp; privacy consent management (GDPR / TCF v2.2 &amp; US State Regulations / GPP).</td>
+              <td data-label="Data Potentially Processed">Advertising ID (<code>com.google.android.gms.permission.AD_ID</code>), IP-derived approximate location (no location permission requested), ad interactions, and SDK crash/performance diagnostics — strictly subject to your consent choices where required. Legacy <code>play-services-ads</code> dependencies and third-party mediation adapters are not included. Ads use a <strong>Pre-tap JIT</strong> model (no automatic preload at startup, after consent, or after closing an ad), expire after 50 minutes in cache, and are capped locally at <strong>8 rewarded ads per UTC day</strong>. App measurement initialization is delayed until consent is resolved (<code>DELAY_APP_MEASUREMENT_INIT</code>), first-party publisher ID is disabled, ads are disabled when ad-free mode is active, filtered to <code>G</code> / general audience, and marked not child-directed.</td>
+            </tr>
+            <tr>
+              <td data-label="Service / SDK"><strong>Google Play Billing</strong><br /><span class="muted">(Billing Library 9.1.0 &bull; GodotGooglePlayBilling 3.3.0)</span></td>
+              <td data-label="Purpose">In-app purchases and manual purchase restoration.</td>
+              <td data-label="Data Potentially Processed">Transactions are processed directly by Google Play. Active consumable items are confirmed via <code>consume_purchase()</code> (with <code>acknowledge_purchase()</code> supported for non-consumables). The app does not access payment details and stores only a one-way local <code>SHA-256</code> hash (prefixed <code>sha256:</code>) of purchase tokens to prevent duplicate grants. Manual restore uses <code>query_purchases()</code> inside <strong>Info &rarr; Data &amp; Cloud Management &rarr; Sync / Restore Cloud</strong>.</td>
+            </tr>
+            <tr>
+              <td data-label="Service / SDK"><strong>Google Play Games Services v2</strong><br /><span class="muted">(22.1.0 &bull; Optional Cloud Save)</span></td>
+              <td data-label="Purpose">Optional cross-device game progress backup &amp; restore when you choose to sign in.</td>
+              <td data-label="Data Potentially Processed">Managed via your Google Play account. Stores only portable game progress in <code>cloud_save_v1</code> format (dual slot: <code>alchemy_primary</code> / <code>alchemy_backup</code>, max 512 KB; no <code>device_salt</code>, no <code>ad_timing</code>, no <code>settings</code>, no personal details, and only <code>sha256:</code>-hashed purchase tokens). Auto-initialization (<code>PlayGamesInitProvider</code>) is removed; initialized lazily only after the privacy consent flow completes, with no automatic sign-in prompt if signed out or dismissed (<code>cloud_signin_dismissed</code>).</td>
+            </tr>
+            <tr>
+              <td data-label="Service / SDK"><strong>Google Play Core</strong><br /><span class="muted">(App Update 2.1.0 &amp; Asset Delivery 2.3.0)</span></td>
+              <td data-label="Purpose">Checking app updates and downloading optional resource packs (<code>assetPackFastFollow</code> / <code>assetPackOnDemandHd</code>).</td>
+              <td data-label="Data Potentially Processed">Handled directly by Google Play services, completely independent of AdMob, UMP, and <code>AD_ID</code>. No personal data is collected by OneManStudio.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p class="muted">
         Third-party policies:
         <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> &bull;
@@ -201,30 +304,31 @@
 
       <h2>4. Legal Basis &amp; Consent Choices (GDPR / UK / CH &amp; US States)</h2>
       <ul>
-        <li><strong>Consent (GDPR Art. 6(1)(a)):</strong> Advertising and ad-related device identifiers in regulated regions (EEA, UK, Switzerland) are requested exclusively through Google's User Messaging Platform (UMP). If consent (including IAB TCF Purpose 1) is denied or unavailable, ads are not initialized or preloaded.</li>
+        <li><strong>Consent (GDPR Art. 6(1)(a)):</strong> Advertising and ad-related device identifiers in regulated regions (EEA, UK, Switzerland) are requested exclusively through Google's User Messaging Platform (UMP). When GDPR applies (<code>IABTCF_gdprApplies = 1</code>), the app checks both <strong>IAB TCF v2.2 Purpose 1</strong> (<code>IABTCF_PurposeConsents</code>) and <strong>Google Advertising Products Vendor ID 755</strong> (<code>IABTCF_VendorConsents</code> bit <code>755</code>) via typed native helper methods without reading or logging <code>IABTCF_TCString</code>. If consent is denied or unavailable, ads are neither initialized nor loaded.</li>
         <li><strong>US State Privacy Laws (e.g., CPRA / California &amp; other regulated states):</strong> Where applicable, you can exercise opt-out / privacy choices through Google's UMP privacy message using the same in-app control.</li>
-        <li><strong>How to change or withdraw consent at any time:</strong> Open the app &rarr; <strong>Info</strong> &rarr; <strong>Your Privacy Choices</strong> (localized as <em>Opzioni Privacy</em> in Italian). Any preloaded ad is immediately invalidated and destroyed whenever consent choices are updated or revoked. You can also reset or delete your Advertising ID in Android system settings.</li>
-        <li><strong>Contractual necessity (GDPR Art. 6(1)(b)):</strong> Processing strictly required to deliver in-app purchases, optional cloud saves requested by you (where available, from v1.9.4), updates, and asset packs.</li>
+        <li><strong>How to change or withdraw consent at any time:</strong> Open the app &rarr; <strong>Info</strong> &rarr; <strong>Your Privacy Choices</strong> (localized as <em>Opzioni Privacy</em> in Italian). Any cached ad is preventively invalidated and destroyed before opening the privacy form and whenever consent choices are updated, revoked, or expired. If you explicitly tap a rewarded video button while consent blocks ads (and ad-free mode is inactive), the app may re-open the UMP privacy form in-place (never calling <code>ConsentInformation.reset()</code>); if declined, no ads initialize or loop. You can also reset or delete your Advertising ID in Android system settings.</li>
+        <li><strong>Contractual necessity (GDPR Art. 6(1)(b)):</strong> Processing strictly required to deliver in-app purchases, optional cloud saves requested by you, app updates, and resource packs.</li>
       </ul>
 
       <h2>5. Data Retention &amp; Deletion</h2>
       <ul>
-        <li><strong>Local app data:</strong> Resetting progress via <strong>Info &rarr; Data Management &rarr; Reset Progress</strong> clears game progress, filters, local behavioral/ad-timing counters, and pending crash reports (while keeping preferences, consents, solvent balance, and hashed purchase tokens). To remove all remaining local app data, clear app storage in Android settings or uninstall the app. Local crash reports are deleted automatically after sending, choosing &ldquo;Never&rdquo;, or resetting progress.</li>
-        <li><strong>Cloud Save data (Google Play Games, available from v1.9.4):</strong> If you enabled optional Cloud Save, you can permanently delete all cloud save slots directly inside the app via <strong>Info &rarr; Data Management &rarr; Delete Cloud Data</strong> (calls Google Play Games <code>SnapshotsClient.delete()</code>), without affecting local data unless you also reset locally.</li>
+        <li><strong>Local app data:</strong> Using <strong>Info &rarr; Data &amp; Cloud Management &rarr; Reset progress</strong> creates a signed local safety backup (<code>user://save_v2_pre_reset.bak</code>), resets discovered elements, hints, filters, and any incomplete daily mission, and deletes pending crash reports. It <strong>preserves</strong> preferences, consents, <code>telemetry_opt_in</code>, solvent balance, claimed category stars, today's already-completed daily mission, hashed purchase tokens, ad-free status, redeemed campaigns, and minimal non-PII local anti-abuse / timing fields (<code>first_install_ts</code>, <code>max_seen_unix_ts</code>, <code>ad_affinity_score</code>, <code>low_frequency_until_ts</code>, <code>daily_ads_count</code>, <code>daily_ads_utc_day</code>). To permanently erase <strong>all</strong> local app data (including backups, preferences, and counters), clear app storage in Android settings or uninstall the app. Local crash reports are deleted automatically after sending, choosing &ldquo;Never&rdquo;, or resetting progress.</li>
+        <li><strong>Cloud Save data (Google Play Games):</strong> If you enabled optional Cloud Save, you can permanently delete both cloud save slots (<code>alchemy_primary</code> and <code>alchemy_backup</code>) directly inside the app via <strong>Info &rarr; Data &amp; Cloud Management &rarr; Delete Cloud Data</strong> (2-step confirmation with a 3-second countdown, calling Google Play Games <code>SnapshotsClient.delete()</code>), without affecting local data unless you also reset locally.</li>
         <li><strong>Data processed by Google services:</strong> Retained according to Google's policies and manageable through your Google account privacy controls.</li>
       </ul>
 
       <h2>6. Children's Privacy</h2>
       <p>
-        Alchemy Master is intended for a general audience and is not directed to children under 13 (or the minimum age required in your country). Advertising requests are flagged as not child-directed (<code>tag_for_child_directed_treatment = false</code>) and not under age of consent (<code>tag_for_under_age_of_consent = false</code>), with maximum content rating <code>G</code>.
+        Alchemy Master is intended for a general audience and is not directed to children under 13 (or the minimum age required in your country). Advertising requests and UMP parameters are flagged as not child-directed (<code>tag_for_child_directed_treatment = false</code>) and not under age of consent (<code>tag_for_under_age_of_consent = false</code>), with maximum content rating <code>G</code>.
       </p>
 
       <h2>7. Security &amp; Permissions</h2>
       <ul>
-        <li>Cleartext HTTP traffic is disabled (<code>usesCleartextTraffic="false"</code>); external communication uses HTTPS/TLS.</li>
-        <li>No sensitive device permissions are requested (no fine/coarse location, contacts, camera, microphone, external storage, or notifications).</li>
-        <li>Local saves use <code>HMAC-SHA256</code> integrity checks; Android Auto Backup and device transfer are disabled via <code>allowBackup="false"</code> and <code>data_extraction_rules.xml</code>.</li>
-        <li>Purchase tokens and identifiers are never logged in clear text; diagnostic logs are sanitized prior to display/export.</li>
+        <li>Cleartext HTTP traffic is disabled (<code>usesCleartextTraffic="false"</code>); external communication by integrated Google SDKs uses HTTPS/TLS.</li>
+        <li>No sensitive device permissions are requested (no fine/coarse location, contacts, camera, microphone, external storage, or notifications). <code>com.google.android.gms.permission.AD_ID</code> is declared solely for AdMob post-consent. A transitive typo permission (<code>android.permission.AD_ID</code>) and unused WorkManager <code>SystemForegroundService</code> are explicitly removed. <code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_DATA_SYNC</code> (<code>ExtractionForegroundService</code>) remain inherited solely from <code>play:asset-delivery:2.3.0</code> to unpack downloaded asset packs.</li>
+        <li>Package visibility (<code>&lt;queries&gt;</code>) is limited to <code>https</code> (Privacy Policy), <code>mailto</code> (support &amp; optional crash reports), and <code>market</code> (Google Play Store).</li>
+        <li>Local saves use <code>HMAC-SHA256</code> integrity checks; Android Auto Backup and device transfer are disabled via <code>allowBackup="false"</code>, <code>fullBackupContent="false"</code>, and <code>data_extraction_rules.xml</code>.</li>
+        <li>Purchase tokens and identifiers are never logged in clear text; diagnostic logs are sanitized prior to display/export, and debug logs are disabled in release builds.</li>
       </ul>
 
       <h2>8. Your Rights &amp; Updates</h2>
@@ -243,7 +347,6 @@
         Questa Informativa sulla Privacy spiega come <strong>Alchemy Master</strong> (sviluppato da <strong>OneManStudio</strong>)
         gestisce i dati sui dispositivi Android. Il gioco principale è <strong>offline-first</strong> e OneManStudio
         <strong>non</strong> gestisce server proprietari, account propri né telemetria in background.
-        Le funzionalità contrassegnate <em>&laquo;disponibile da v1.9.4&raquo;</em> si applicano esclusivamente alle versioni dell'app in cui sono attive e disponibili.
       </p>
 
       <h2>1. Titolare del Trattamento e Contatti</h2>
@@ -256,43 +359,46 @@
       <h2>2. Dati Trattati da OneManStudio</h2>
       <ul>
         <li><strong>Nessuna raccolta diretta di PII:</strong> Alchemy Master non raccoglie nome, email, password, posizione precisa, contatti, foto, audio o dati di pagamento su server OneManStudio.</li>
-        <li><strong>Salvataggio locale:</strong> Progressi, preferenze e saldi restano salvati in locale sul dispositivo in un file firmato per integrità (<code>HMAC-SHA256</code>). Il salt di firma (<code>device_salt</code>) è derivato solo in memoria e non viene mai scritto su disco né trasmesso. Il backup automatico cloud di Android e il trasferimento tra dispositivi sono disabilitati (<code>allowBackup="false"</code>, <code>fullBackupContent="false"</code> e <code>data_extraction_rules.xml</code> con esclusione di <code>root</code>, <code>file</code>, <code>database</code>, <code>sharedpref</code> ed <code>external</code>).</li>
-        <li><strong>Nessuna telemetria automatica:</strong> L'invio di metriche in background (<code>behavior.telemetry_opt_in</code>) è disattivato per impostazione predefinita e nessun endpoint di telemetria remota è attivo nelle versioni attuali.</li>
-        <li><strong>Report crash opzionali (su iniziativa dell'utente):</strong> In caso di errore tecnico, i soli dati diagnostici sanitizzati vengono salvati in locale in <code>user://crash_last.json</code> con oscuramento automatico di email, indirizzi IPv4/IPv6, percorsi file, ID ordine (<code>GPA.*</code>), JWT, token (inclusi <code>.AO-*</code>), chiavi sensibili (come <code>IABTCF_TCString</code> e <code>obfuscatedAccountId</code>) e stringhe esadecimali lunghe. Le risposte UMP fisiologiche di rete/configurazione (<code>code=2</code> / <code>code=3</code>) sono escluse dagli avvisi di crash. Nulla viene inviato automaticamente: il report parte <strong>solo</strong> se premi Invia e confermi dal tuo client email.</li>
+        <li><strong>Salvataggio locale:</strong> Progressi, preferenze e saldi restano salvati in locale sul dispositivo in un file firmato per integrità (<code>user://save_v2.json</code>, firmato con <code>HMAC-SHA256</code>). Il salt di firma (<code>device_salt</code>) è derivato solo in memoria da un identificativo del dispositivo tramite SHA-256 e non viene mai scritto su disco né trasmesso. Il backup automatico cloud di Android e il trasferimento tra dispositivi sono disabilitati (<code>allowBackup="false"</code>, <code>fullBackupContent="false"</code> e <code>data_extraction_rules.xml</code> con esclusione di <code>root</code>, <code>file</code>, <code>database</code>, <code>sharedpref</code> ed <code>external</code> sia per <code>cloud-backup</code> sia per <code>device-transfer</code>).</li>
+        <li><strong>Calibrazione hardware solo locale:</strong> L'app legge la RAM totale del dispositivo e il flag low-RAM di Android esclusivamente in locale per consigliare la qualità grafica (Bassa / Media / Alta) e gli eventuali pacchetti HD opzionali. Questi dati non vengono mai trasmessi a OneManStudio.</li>
+        <li><strong>Nessuna telemetria automatica:</strong> L'invio di metriche in background (<code>behavior.telemetry_opt_in</code>) è disattivato per impostazione predefinita (<code>false</code>) e nessun endpoint di telemetria remota o client di rete proprietario è attivo in v1.9.4.</li>
+        <li><strong>Report crash opzionali (su iniziativa dell'utente):</strong> In caso di errore tecnico, i soli dati diagnostici sanitizzati vengono salvati in locale in <code>user://crash_last.json</code> (preferenza popup in <code>user://crash_reporter_prefs.json</code>) con oscuramento automatico di email, indirizzi IPv4/IPv6, percorsi file locali (Windows, macOS, Linux, Android), ID ordine (<code>GPA.*</code>), JWT, token opachi Play Billing (<code>.AO-*</code>), header <code>Bearer</code>, chiavi sensibili (come <code>IABTCF_TCString</code>, <code>obfuscatedAccountId</code>, <code>obfuscatedProfileId</code>, <code>device_salt</code> e campi del salvataggio) e stringhe esadecimali lunghe (<code>&ge; 40</code> caratteri). Possono essere inclusi soli flag tecnici non-PII (es. stato SDK, bit singolo <code>tcf_purpose_p1</code> / <code>tcf_vendor_755</code>, <code>tcf_gdpr_applies</code>, motivo blocco, codice errore caricamento, cooldown, conteggio annunci giornaliero e numero SKU in cache). Le risposte UMP/AdMob fisiologiche di rete o configurazione (<code>code=2</code> / <code>code=3</code>, incluso <code>PLUGIN_ADMOB_REWARDED_LOAD</code>) sono escluse dagli avvisi di crash. Nulla viene inviato automaticamente: premendo Invia, il JSON completo sanitizzato viene copiato negli appunti e un riepilogo sintetico (fino a 1.600 caratteri) si apre nel tuo client email tramite <code>mailto:</code>, dove devi confermare tu l'invio.</li>
       </ul>
 
       <h2>3. Servizi e SDK di Terze Parti</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Servizio / SDK</th>
-            <th>Finalità</th>
-            <th>Dati potenzialmente trattati</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Google AdMob</strong><br /><span class="muted">(GMA Next-Gen SDK 1.4.0 + UMP)</span></td>
-            <td>Annunci video premiati opzionali e gestione del consenso privacy (GDPR / TCF v2.2 e normative statali USA / GPP).</td>
-            <td>ID pubblicitario (<code>com.google.android.gms.permission.AD_ID</code>), posizione approssimativa derivata da IP (nessun permesso posizione richiesto), interazioni con gli annunci e diagnostica SDK — esclusivamente nel rispetto del consenso espresso nelle regioni regolamentate. L'inizializzazione della misurazione è ritardata finché il consenso non è risolto (<code>DELAY_APP_MEASUREMENT_INIT</code>), il first-party ID dell'editore è disattivato, gli annunci sono bloccati in modalità senza pubblicità, filtrati a <code>G</code> (pubblico generale) e non destinati ai minori.</td>
-          </tr>
-          <tr>
-            <td><strong>Google Play Billing</strong><br /><span class="muted">(Billing Library 9.1.0)</span></td>
-            <td>Acquisti In-App e ripristino acquisti (ripristino manuale integrato ove disponibile, da v1.9.4).</td>
-            <td>Le transazioni sono gestite direttamente da Google Play. L'app non accede a dati di pagamento e memorizza solo un hash locale <code>SHA-256</code> (con prefisso <code>sha256:</code>) del token di acquisto per evitare doppi accrediti.</td>
-          </tr>
-          <tr>
-            <td><strong>Google Play Games Services v2</strong><br /><span class="muted">(22.1.0 &bull; Cloud Save opzionale, disponibile da v1.9.4)</span></td>
-            <td>Backup e ripristino opzionale dei progressi tra dispositivi, se disponibile e se scegli di accedere.</td>
-            <td>Gestito tramite il tuo account Google Play. Salva solo i progressi di gioco portabili (doppio slot: <code>alchemy_primary</code> / <code>alchemy_backup</code>; nessun <code>device_salt</code>, nessun <code>ad_timing</code>, nessuna PII e soli token acquisto hashati). L'inizializzazione automatica (<code>PlayGamesInitProvider</code>) è rimossa; inizializzato in modo differito (lazy) solo dopo la chiusura del flusso UMP/privacy, senza popup di accesso automatico se non sei connesso o hai chiuso il login.</td>
-          </tr>
-          <tr>
-            <td><strong>Google Play Core</strong><br /><span class="muted">(App Update 2.1.0 &amp; Asset Delivery 2.3.0)</span></td>
-            <td>Verifica aggiornamenti dell'app e download pacchetti risorse opzionali/smart (es. asset HD, ove disponibili da v1.9.4).</td>
-            <td>Gestito direttamente dai servizi Google Play, in modo completamente indipendente da AdMob, UMP e <code>AD_ID</code>. Nessuna PII raccolta da OneManStudio.</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Servizio / SDK</th>
+              <th scope="col">Finalità</th>
+              <th scope="col">Dati potenzialmente trattati</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Servizio / SDK"><strong>Google AdMob</strong><br /><span class="muted">(Plugin Poing v5.1.0 &bull; GMA Next-Gen SDK 1.4.0 + Google UMP)</span></td>
+              <td data-label="Finalità">Annunci video premiati opzionali e gestione del consenso privacy (GDPR / TCF v2.2 e normative statali USA / GPP).</td>
+              <td data-label="Dati potenzialmente trattati">ID pubblicitario (<code>com.google.android.gms.permission.AD_ID</code>), posizione approssimativa derivata da IP (nessun permesso posizione richiesto), interazioni con gli annunci e diagnostica SDK — esclusivamente nel rispetto del consenso espresso nelle regioni regolamentate. Le dipendenze legacy <code>play-services-ads</code> e gli adapter di mediation di terze parti non sono inclusi. Gli annunci usano un modello <strong>Pre-tap JIT</strong> (nessun precaricamento automatico all'avvio, post-consenso o dopo la chiusura di uno spot), scadono dopo 50 minuti in cache e hanno un limite locale di <strong>8 annunci premiati al giorno UTC</strong>. L'inizializzazione della misurazione è ritardata finché il consenso non è risolto (<code>DELAY_APP_MEASUREMENT_INIT</code>), il first-party ID dell'editore è disattivato, gli annunci sono bloccati in modalità senza pubblicità, filtrati a <code>G</code> (pubblico generale) e marcati come non destinati ai minori.</td>
+            </tr>
+            <tr>
+              <td data-label="Servizio / SDK"><strong>Google Play Billing</strong><br /><span class="muted">(Billing Library 9.1.0 &bull; GodotGooglePlayBilling 3.3.0)</span></td>
+              <td data-label="Finalità">Acquisti In-App e ripristino manuale degli acquisti.</td>
+              <td data-label="Dati potenzialmente trattati">Le transazioni sono gestite direttamente da Google Play. I prodotti consumabili attivi sono confermati tramite <code>consume_purchase()</code> (con supporto a <code>acknowledge_purchase()</code> per i non consumabili). L'app non accede a dati di pagamento e memorizza solo un hash locale <code>SHA-256</code> (con prefisso <code>sha256:</code>) del token di acquisto per evitare doppi accrediti. Il ripristino manuale utilizza <code>query_purchases()</code> da <strong>Info &rarr; Gestione Dati &amp; Cloud &rarr; Sincronizza / Ripristina Cloud</strong>.</td>
+            </tr>
+            <tr>
+              <td data-label="Servizio / SDK"><strong>Google Play Games Services v2</strong><br /><span class="muted">(22.1.0 &bull; Cloud Save opzionale)</span></td>
+              <td data-label="Finalità">Backup e ripristino opzionale dei progressi tra dispositivi quando scegli di accedere.</td>
+              <td data-label="Dati potenzialmente trattati">Gestito tramite il tuo account Google Play. Salva solo i progressi di gioco portabili nel formato <code>cloud_save_v1</code> (doppio slot: <code>alchemy_primary</code> / <code>alchemy_backup</code>, max 512 KB; nessun <code>device_salt</code>, nessun <code>ad_timing</code>, nessuna <code>settings</code>, nessuna PII e soli token acquisto hashati con prefisso <code>sha256:</code>). L'inizializzazione automatica (<code>PlayGamesInitProvider</code>) è rimossa; inizializzato in modo differito (lazy) solo dopo la chiusura del flusso UMP/privacy, senza popup di accesso automatico se non sei connesso o hai chiuso il login (<code>cloud_signin_dismissed</code>).</td>
+            </tr>
+            <tr>
+              <td data-label="Servizio / SDK"><strong>Google Play Core</strong><br /><span class="muted">(App Update 2.1.0 &amp; Asset Delivery 2.3.0)</span></td>
+              <td data-label="Finalità">Verifica aggiornamenti dell'app e download pacchetti risorse opzionali (<code>assetPackFastFollow</code> / <code>assetPackOnDemandHd</code>).</td>
+              <td data-label="Dati potenzialmente trattati">Gestito direttamente dai servizi Google Play, in modo completamente indipendente da AdMob, UMP e <code>AD_ID</code>. Nessuna PII raccolta da OneManStudio.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p class="muted">
         Informative di terze parti:
         <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Norme sulla privacy di Google</a> &bull;
@@ -302,30 +408,31 @@
 
       <h2>4. Basi Giuridiche e Gestione del Consenso (GDPR / UK / CH e USA)</h2>
       <ul>
-        <li><strong>Consenso (art. 6(1)(a) GDPR):</strong> Nelle aree regolamentate (SEE, Regno Unito, Svizzera) pubblicità e identificatori pubblicitari sono gestiti tramite Google User Messaging Platform (UMP). Se il consenso (incluso IAB TCF Purpose 1) viene negato o non è disponibile, gli annunci non vengono inizializzati né precaricati.</li>
+        <li><strong>Consenso (art. 6(1)(a) GDPR):</strong> Nelle aree regolamentate (SEE, Regno Unito, Svizzera) pubblicità e identificatori pubblicitari sono gestiti tramite Google User Messaging Platform (UMP). Quando si applica il GDPR (<code>IABTCF_gdprApplies = 1</code>), l'app verifica sia il <strong>Purpose 1 IAB TCF v2.2</strong> (<code>IABTCF_PurposeConsents</code>) sia il consenso al <strong>Vendor ID 755 Google Advertising Products</strong> (bit <code>755</code> di <code>IABTCF_VendorConsents</code>) tramite helper nativi tipizzati, senza leggere né registrare <code>IABTCF_TCString</code>. Se il consenso è negato o non disponibile, gli annunci non vengono inizializzati né caricati.</li>
         <li><strong>Normative statali USA (es. CPRA / California e altri Stati regolamentati):</strong> Dove applicabile, è possibile esercitare le scelte di privacy/opt-out tramite il modulo UMP di Google dallo stesso pulsante in-app.</li>
-        <li><strong>Come modificare o revocare il consenso in qualsiasi momento:</strong> Apri l'app &rarr; <strong>Info</strong> &rarr; <strong>Opzioni Privacy</strong> (<em>Your Privacy Choices</em> in inglese). Qualsiasi annuncio precaricato in memoria viene immediatamente invalidato e rimosso a ogni aggiornamento o revoca del consenso. Puoi inoltre reimpostare o eliminare l'ID pubblicitario dalle impostazioni di sistema Android.</li>
-        <li><strong>Esecuzione del contratto (art. 6(1)(b) GDPR):</strong> Trattamenti strettamente necessari a fornire acquisti In-App, salvataggio Cloud richiesto dall'utente (ove disponibile, da v1.9.4), aggiornamenti e pacchetti risorse.</li>
+        <li><strong>Come modificare o revocare il consenso in qualsiasi momento:</strong> Apri l'app &rarr; <strong>Info</strong> &rarr; <strong>Opzioni Privacy</strong> (<em>Your Privacy Choices</em> in inglese). Qualsiasi annuncio presente in cache viene preventivamente invalidato e distrutto prima di aprire il modulo privacy e a ogni aggiornamento, revoca o scadenza del consenso. Se premi esplicitamente un pulsante video premiato mentre il consenso blocca gli annunci (e la modalità senza pubblicità non è attiva), l'app può riaprire in-place il modulo UMP (senza mai invocare <code>ConsentInformation.reset()</code>); in caso di rifiuto, non viene avviato alcun ciclo né inizializzato alcun annuncio. Puoi inoltre reimpostare o eliminare l'ID pubblicitario dalle impostazioni di sistema Android.</li>
+        <li><strong>Esecuzione del contratto (art. 6(1)(b) GDPR):</strong> Trattamenti strettamente necessari a fornire acquisti In-App, salvataggio Cloud richiesto dall'utente, aggiornamenti e pacchetti risorse.</li>
       </ul>
 
       <h2>5. Conservazione ed Eliminazione dei Dati</h2>
       <ul>
-        <li><strong>Dati locali:</strong> Il ripristino tramite <strong>Info &rarr; Gestione Dati &rarr; Azzera progressi</strong> azzera progressi di gioco, filtri, contatori locali comportamentali/<code>ad_timing</code> e report crash in sospeso (preservando preferenze, consensi, saldo solventi e token acquisti hashati). Per eliminare tutti i dati locali residui, cancella lo spazio di archiviazione dell'app da Android o disinstalla l'app. I report crash locali vengono eliminati automaticamente dopo l'invio, scegliendo &laquo;Sempre No&raquo; o dopo il reset dei progressi.</li>
-        <li><strong>Dati Cloud (Google Play Games, disponibile da v1.9.4):</strong> Se hai attivato il Cloud Save opzionale, puoi eliminare in modo permanente tutti gli slot cloud direttamente dall'app tramite <strong>Info &rarr; Gestione Dati &rarr; Elimina dati Cloud</strong> (invoca <code>SnapshotsClient.delete()</code> di Google Play Games), senza intaccare i dati locali salvo reset locale separato.</li>
+        <li><strong>Dati locali:</strong> L'opzione <strong>Info &rarr; Gestione Dati &amp; Cloud &rarr; Azzera progressi</strong> crea un backup locale di sicurezza firmato (<code>user://save_v2_pre_reset.bak</code>), azzera elementi scoperti, indizi, filtri ed eventuale missione giornaliera non completata ed elimina i report crash in sospeso. <strong>Preserva</strong> invece preferenze, consensi, <code>telemetry_opt_in</code>, saldo solventi, stelle categorie riscattate, missione giornaliera già completata oggi, token acquisti hashati, stato senza pubblicità, campagne riscattate e campi minimi locali anti-abuso/temporizzazione non-PII (<code>first_install_ts</code>, <code>max_seen_unix_ts</code>, <code>ad_affinity_score</code>, <code>low_frequency_until_ts</code>, <code>daily_ads_count</code>, <code>daily_ads_utc_day</code>). Per eliminare definitivamente <strong>tutti</strong> i dati locali residui (inclusi backup, preferenze e contatori), cancella lo spazio di archiviazione dell'app dalle impostazioni Android o disinstalla l'app. I report crash locali vengono eliminati automaticamente dopo l'invio, scegliendo &laquo;Sempre No&raquo; o dopo il reset dei progressi.</li>
+        <li><strong>Dati Cloud (Google Play Games):</strong> Se hai attivato il Cloud Save opzionale, puoi eliminare in modo permanente entrambi gli slot cloud (<code>alchemy_primary</code> e <code>alchemy_backup</code>) direttamente dall'app tramite <strong>Info &rarr; Gestione Dati &amp; Cloud &rarr; Elimina Dati Cloud</strong> (doppia conferma con countdown di sicurezza di 3 secondi, invoca <code>SnapshotsClient.delete()</code> di Google Play Games), senza intaccare i dati locali salvo reset locale separato.</li>
         <li><strong>Dati trattati da Google:</strong> Conservati secondo le policy di Google e gestibili dalle impostazioni privacy del tuo account Google.</li>
       </ul>
 
       <h2>6. Privacy dei Minori</h2>
       <p>
-        Alchemy Master è rivolto a un pubblico generale e non è destinato ai minori di 13 anni (o dell'età minima prevista nel Paese di residenza). Le richieste pubblicitarie sono marcate come non dirette ai minori (<code>tag_for_child_directed_treatment = false</code>) e non relative a minori sotto l'età del consenso (<code>tag_for_under_age_of_consent = false</code>), con classificazione massima <code>G</code>.
+        Alchemy Master è rivolto a un pubblico generale e non è destinato ai minori di 13 anni (o dell'età minima prevista nel Paese di residenza). Le richieste pubblicitarie e i parametri UMP sono marcati come non diretti ai minori (<code>tag_for_child_directed_treatment = false</code>) e non relative a minori sotto l'età del consenso (<code>tag_for_under_age_of_consent = false</code>), con classificazione massima <code>G</code>.
       </p>
 
       <h2>7. Sicurezza e Permessi</h2>
       <ul>
-        <li>Il traffico HTTP in chiaro è disabilitato (<code>usesCleartextTraffic="false"</code>); le comunicazioni esterne usano HTTPS/TLS.</li>
-        <li>Non vengono richiesti permessi sensibili del dispositivo (niente posizione precisa o approssimativa, contatti, fotocamera, microfono, storage esterno o notifiche).</li>
-        <li>I salvataggi locali sono protetti con controllo di integrità <code>HMAC-SHA256</code>; Auto Backup e trasferimento Android sono disabilitati tramite <code>allowBackup="false"</code> e <code>data_extraction_rules.xml</code>.</li>
-        <li>Token di acquisto e identificatori non vengono mai registrati in chiaro; i log diagnostici sono sanitizzati prima della visualizzazione o esportazione.</li>
+        <li>Il traffico HTTP in chiaro è disabilitato (<code>usesCleartextTraffic="false"</code>); le comunicazioni esterne degli SDK Google integrati usano HTTPS/TLS.</li>
+        <li>Non vengono richiesti permessi sensibili del dispositivo (niente posizione precisa o approssimativa, contatti, fotocamera, microfono, storage esterno o notifiche). <code>com.google.android.gms.permission.AD_ID</code> è dichiarato solo per AdMob post-consenso. Il typo transitivo <code>android.permission.AD_ID</code> e il servizio non utilizzato <code>SystemForegroundService</code> di WorkManager sono rimossi esplicitamente. <code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_DATA_SYNC</code> (<code>ExtractionForegroundService</code>) restano ereditati unicamente da <code>play:asset-delivery:2.3.0</code> per estrarre i pacchetti risorse scaricati.</li>
+        <li>La visibilità dei package (<code>&lt;queries&gt;</code>) è limitata agli schemi <code>https</code> (Privacy Policy), <code>mailto</code> (supporto e report crash opzionali) e <code>market</code> (Google Play Store).</li>
+        <li>I salvataggi locali sono protetti con controllo di integrità <code>HMAC-SHA256</code>; Auto Backup e trasferimento Android sono disabilitati tramite <code>allowBackup="false"</code>, <code>fullBackupContent="false"</code> e <code>data_extraction_rules.xml</code>.</li>
+        <li>Token di acquisto e identificatori non vengono mai registrati in chiaro; i log diagnostici sono sanitizzati prima della visualizzazione o esportazione e i log di debug sono spenti nelle build di release.</li>
       </ul>
 
       <h2>8. Diritti dell'Interessato e Aggiornamenti</h2>
